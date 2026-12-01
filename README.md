@@ -40,6 +40,9 @@ exact non-production pilot group (one control plane, two workers); this public
 repository contains no remote inventory or material. The only task is bounded
 Ansible setup fact collection, without become or arbitrary commands.
 
+The bounded distribution release fact distinguishes CentOS Stream from other
+CentOS distributions. It is not a general Enterprise Linux compatibility permit.
+
 OS, CPU, memory, filesystem, interface, effective identity and clock observations
 are not proof of SSH trust, privilege escalation capability, synchronized clock,
 DNS, required port reachability, topology or full provisioning readiness.
