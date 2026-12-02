@@ -16,3 +16,24 @@ PY
 ```
 
 When KAORI implements a real provider plan, it must pin this repository's approved commit SHA and the upstream Kubespray commit, validate a private authorized host inventory, resolve credentials outside public Git, collect real provider preflight evidence, require RBAC and independent approval, and prove Kubernetes health by API read-back. No Kubernetes creation, patching, upgrade or certificate rotation is authorized by this file.
+
+## Proposed first provisioning source (#12)
+
+The separate `profiles/kubespray-v2.32.0-provision-candidate.json` declares
+the reviewed upstream commit's proposed installation entrypoint and six
+exact Git blob identities. The proposed pilot uses the pinned upstream
+defaults: Kubernetes 1.36.4 (first amd64 checksum entry), containerd,
+Calico, IPVS, host etcd, one control plane and two workers, and no automatic
+local kubeconfig export. These defaults are a candidate, not a final operator
+choice for HA, CNI replacement, or production. CentOS Stream eligibility
+requires the separate upstream and downstream source qualification.
+
+`qualify_provisioning_candidate` in the existing source policy module
+validates only this fixed non-executable manifest; the existing unit suite
+rejects alternatives and enablement. The blob list is a review aid, not a
+substitute for the entire exact Git tree, independent EE provenance and
+dependency audit. Neither this manifest nor its validator executes
+`cluster.yml`, creates private inventory or provides credentials.
+No application repin, remote execution or mutation is authorized. KAORI
+#4801 must independently admit the full source, measured runtime,
+target scope, plan, maker/checker and post-run Kubernetes API verification.
