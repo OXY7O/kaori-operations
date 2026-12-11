@@ -85,7 +85,8 @@ class PreflightTests(unittest.TestCase):
         })
         self.assertEqual(set(setup["filter"]), {
             "ansible_distribution", "ansible_distribution_version",
-            "ansible_distribution_major_version", "ansible_os_family", "ansible_kernel",
+            "ansible_distribution_major_version", "ansible_distribution_release",
+            "ansible_os_family", "ansible_kernel",
             "ansible_architecture", "ansible_pkg_mgr", "ansible_processor_vcpus",
             "ansible_memtotal_mb", "ansible_mounts", "ansible_default_ipv4",
             "ansible_all_ipv4_addresses", "ansible_interfaces", "ansible_date_time",
