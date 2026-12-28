@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "technical_preflight_policy_candidate",
+  "profile": "kubernetes/self-managed/profiles/kubespray-v2.32.0-technical-v2.json",
+  "execution_enabled": false,
+  "mutation_authorized": false,
+  "full_preflight_verified": false,
+  "upstream": {
+    "repository": "kubernetes-sigs/kubespray",
+    "commit": "9751ea6f63244e433a7a6263d9ecf381e57bb8e9",
+    "blobs": {
+      "docs/operations/port-requirements.md": "4a2f06309cb2b3cd492f683aacd78534c8d5ff3c",
+      "roles/kubernetes/preinstall/tasks/0040-verify-settings.yml": "2afd0b8d22980060ad595efb14015bb12c21ba4e",
+      "roles/kubespray_defaults/defaults/main/main.yml": "7217d96ab6d50b98028b3498414886de34d84c64",
+      "roles/network_plugin/calico_defaults/defaults/main.yml": "3ab5cf93331660ab46101734f8b30d36f2bcb50c",
+      "inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml": "36b6338ae0a1eb9d567ac8f94bca50f0faceb7b4",
+      "roles/kubespray_defaults/vars/main/checksums.yml": "210f4229bb9341e7915120c266b5da74918133d5"
+    }
+  },
+  "proposed_profile": {
+    "container_manager": "containerd",
+    "kube_network_plugin": "calico",
+    "calico_network_backend": "vxlan",
+    "calico_vxlan_mode": "Always",
+    "calico_ipip_mode": "Never",
+    "typha_enabled": false,
+    "calico_wireguard_enabled": false,
+    "kube_proxy_mode": "ipvs",
+    "etcd_deployment_type": "host",
+    "etcd_member_count": 1,
+    "control_plane_count": 1,
+    "worker_count": 2,
+    "high_availability": false,
+    "kubelet_fail_cgroup_v1": true,
+    "kube_version": "1.36.4"
+  },
+  "observed_ports": {
+    "tcp": [
+      22,
+      2379,
+      2380,
+      6443,
+      10250,
+      10257,
+      10259
+    ],
+    "udp": [
+      4789
+    ],
+    "tcp_nodeport_range": [
+      30000,
+      32767
+    ]
+  },
+  "scope": {
+    "mode": "passive_local_observations_only",
+    "network_path_policy": "independent_evidence_required",
+    "dns_resolution": "independent_evidence_required",
+    "privilege": "independent_evidence_required",
+    "profile_admission": "pending_exact_source_review"
+  },
+  "prospective_peer_paths": [
+    {
+      "kind": "api",
+      "source": "worker",
+      "destination": "control_plane",
+      "protocol": "tcp",
+      "port": 6443
+    },
+    {
+      "kind": "kubelet",
+      "source": "control_plane",
+      "destination": "worker",
+      "protocol": "tcp",
+      "port": 10250
+    },
+    {
+      "kind": "vxlan",
+      "source": "all_distinct",
+      "destination": "all_distinct",
+      "protocol": "udp",
+      "port": 4789
+    }
+  ],
+  "local_only_preinstall_review_ports": {
+    "control_plane": [
+      "tcp:2379",
+      "tcp:2380",
+      "tcp:6443",
+      "tcp:10250",
+      "tcp:10257",
+      "tcp:10259",
+      "udp:4789"
+    ],
+    "worker": [
+      "tcp:10250",
+      "udp:4789"
+    ]
+  },
+  "clock_candidate_policy": {
+    "max_skew_ms": 5000,
+    "max_reference_window_ms": 5000,
+    "reference": "independent_authenticated_observer",
+    "status": "proposed_kaori_review_policy"
+  }
+}

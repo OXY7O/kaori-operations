@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "remote_technical_preflight_extended_source_candidate",
+  "operation": "linux.remote_preflight.technical.v3",
+  "playbook": "ansible/playbooks/linux_technical_preflight_extended.yml",
+  "modules": [
+    "ansible/playbooks/library/kaori_technical_observations.py",
+    "ansible/playbooks/library/kaori_technical_prerequisites.py"
+  ],
+  "mode": "read_only",
+  "become": false,
+  "execution_enabled": false,
+  "mutation_authorized": false,
+  "inventory": "canonical_kaori_worker_generated",
+  "limit": "kaori_technical_pilot",
+  "technical_profile": "kubernetes/self-managed/profiles/kubespray-v2.32.0-technical-v2.json",
+  "technical_policy": "kubernetes/self-managed/profiles/kubespray-v2.32.0-technical-policy-v1.json",
+  "target": {
+    "environment": "nonproduction",
+    "allocation": "existing_linux_hosts",
+    "control_plane_count": 1,
+    "worker_count": 2
+  },
+  "observations_contract": "linux.remote_preflight.technical_observations.v1",
+  "prerequisites_contract": "linux.remote_preflight.technical_prerequisites.v1",
+  "coverage": "local_passive_observations_only",
+  "technical_policy_blob": "551a5411014411b32b9d605e2518c6c8b46cc66a",
+  "technical_profile_blob": "6c1aa66a39803a6fb6a0a3a79b75e6df3b7ed519"
+}
