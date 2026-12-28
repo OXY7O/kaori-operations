@@ -77,6 +77,51 @@ dispatch this incomplete candidate. Once those check semantics are reviewed
 against the exact source-owned prospective topology and inventory, qualify the
 complete operation as one coherent independently admitted attempt.
 
+## Extended local prerequisite candidate
+
+The distinct disabled `linux.remote_preflight.technical.v3` playbook
+retains the exact accepted passive module and adds one fixed, argument-free
+prerequisite module. Only bounded local procfs and resolver-file reads are
+allowed. Observations are redacted: PID 1 systemd indication, cgroup mode,
+active swap count, configured nameserver count, listed kernel capability
+indicators, and occupancy of a fixed source-pinned protocol/port set (plus
+aggregate TCP NodePort range count). No socket is opened, no host or
+resolver is contacted, no module is loaded, no swap or firewall state is
+changed, and no raw addresses or process data are returned.
+
+The separate proposed technical policy records the exact upstream
+[port table](https://github.com/kubernetes-sigs/kubespray/blob/9751ea6f63244e433a7a6263d9ecf381e57bb8e9/docs/operations/port-requirements.md),
+[preinstall validation](https://github.com/kubernetes-sigs/kubespray/blob/9751ea6f63244e433a7a6263d9ecf381e57bb8e9/roles/kubernetes/preinstall/tasks/0040-verify-settings.yml)
+and [Calico defaults](https://github.com/kubernetes-sigs/kubespray/blob/9751ea6f63244e433a7a6263d9ecf381e57bb8e9/roles/network_plugin/calico_defaults/defaults/main.yml).
+Containerd, IPVS, Calico VXLAN, host etcd and one-member non-HA topology
+are prospective source defaults, pending exact review. BGP, Typha, Wireguard,
+IPIP and add-on port policies are conditional; never infer blanket access
+or scan NodePort ranges. TCP/UDP socket occupancy differs from required
+network reachability. A local resolver entry is not successful resolution;
+a listed module is not proof of full runtime compatibility, and a missing
+loadable module is not automatically unsupported. Active swap is recorded
+as potential future Plan impact, never silently removed in preflight.
+The candidate records the current kernel's bounded module indexes (1 MiB per index) as
+separate observations, so not-yet-loaded built-in or indexed modules are
+prospective Plan review items instead of automatic incompatibility. An
+index is not proof of successful module loading.
+
+The prospective peer matrix consists only of worker-to-control-plane API
+TCP, control-plane-to-worker kubelet TCP, and distinct-host Calico VXLAN
+UDP paths. Local service binding and SSH access are separate from these
+path requirements. Candidate port availability is not a firewall-policy
+readback. Network path evidence must be obtained from independently
+qualified scope-specific policy/observations; no temporary listener,
+arbitrary firewall change, or broad scan is introduced.
+
+Port/host/DNS path policy, synchronized reference clock, privilege and
+prospective topology/CRI/CNI evidence must be separately qualified and
+signed. The proposed KAORI clock observation policy uses a 5-second
+maximum bound and reference-window width, not a claimed upstream requirement;
+the whole independently captured reference interval must satisfy it.
+This source manifest does not admit that operation, add grants or activate
+X300.
+
 ## Canonical Application handoff
 
 The independent producer must bind current request, exact actor/connection,

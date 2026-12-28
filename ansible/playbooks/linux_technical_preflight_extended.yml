@@ -1,0 +1,15 @@
+---
+- name: Observe bounded local technical evidence and prerequisites for the reviewed pilot
+  hosts: kaori_technical_pilot
+  gather_facts: false
+  become: false
+  strategy: linear
+  serial: 1
+  any_errors_fatal: true
+  tasks:
+    - name: Observe local IPv4 prefixes, routes, clock status and effective identity
+      kaori_technical_observations: {}
+      timeout: 15
+    - name: Observe local operating system and socket prerequisites
+      kaori_technical_prerequisites: {}
+      timeout: 15
