@@ -46,6 +46,37 @@ scans. If the required observation cannot be made under the approved read-only
 scope, record Unknown and keep the corresponding gate blocked rather than
 changing host state or silently substituting a less strict check.
 
+## Passive collector source candidate
+
+The separate disabled `linux.remote_preflight.technical.v2` manifest and
+fixed one-task playbook introduce bounded passive IPv4 address/prefix, route,
+local clock synchronization indication and effective UID observations. The
+argument-free module uses only fixed local iproute2 and timedatectl queries
+(no shell or become); command output is capped at 64 KiB and 3 seconds per
+query, invalid/unavailable data stays Unknown. It emits normalized data as
+private worker evidence; do not publish these actual addresses or routes.
+An observation is not proof of host membership, network reachability,
+independent clock offset, privilege, or source/EE admission. The collector
+always reports no full preflight, execution or mutation authorization.
+The old facts-only operation and localhost manifest are unchanged.
+
+The source-pinned upstream [Calico documentation](https://github.com/kubernetes-sigs/kubespray/blob/9751ea6f63244e433a7a6263d9ecf381e57bb8e9/docs/CNI/calico.md)
+distinguishes VXLAN, IP-in-IP and BGP modes, so a generic TCP probe cannot
+qualify every network mode. The separate proposed provisioning source #13
+and [upstream sample profile](https://github.com/kubernetes-sigs/kubespray/blob/9751ea6f63244e433a7a6263d9ecf381e57bb8e9/inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml)
+specify a candidate containerd/Calico/IPVS topology, not an accepted future
+execution permit. Exact port/protocol policy and pre-install prerequisites
+must follow independently accepted profile semantics; do not infer a
+listening API or etcd service on an unprovisioned node.
+
+Source CI verifies the candidate syntax only, never executes this playbook
+on a real host. DNS, selected service-port policy and reachability, identity
+and privilege qualification, CRI/CNI/prerequisite observations and signed
+current result integration remain required; do not repin Application or
+dispatch this incomplete candidate. Once those check semantics are reviewed
+against the exact source-owned prospective topology and inventory, qualify the
+complete operation as one coherent independently admitted attempt.
+
 ## Canonical Application handoff
 
 The independent producer must bind current request, exact actor/connection,
