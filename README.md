@@ -52,3 +52,15 @@ syntax without executing it. Independent source review, immutable executable
 source/EE admission, exact approved target/credential/trust, and operator-authorized
 remote UAT are required in KAORI before any execution. Do not repin the application
 or run this candidate directly on remote hosts. No mutation authority is added.
+
+### Combined technical observation candidate (v4)
+
+The disabled linux.remote_preflight.technical.v4 contract collects the
+existing bounded OS/capacity facts and the two v3 passive observation modules
+in one serialized, read-only attempt for the exact pilot. The v1 and v3
+contracts and their original receipts remain unchanged. A successful source
+run does not prove full preflight, DNS resolution, prospective network policy,
+privileged identity, execution authority or Plan admission. Those require
+independent current evidence and a canonical KAORI worker transaction; the
+candidate cannot be dispatched by the existing source guard. Standard operator
+workflow belongs in KAORI, not a manual playbook or repeated terminal sequence.

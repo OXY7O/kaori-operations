@@ -55,6 +55,10 @@ jobs:
         env:
           ANSIBLE_CONFIG: ansible/ansible.cfg
         run: ansible-playbook -i ansible/inventory/examples/localhost.ini --syntax-check ansible/playbooks/linux_technical_preflight_extended.yml
+      - name: Validate disabled combined technical preflight syntax only
+        env:
+          ANSIBLE_CONFIG: ansible/ansible.cfg
+        run: ansible-playbook -i ansible/inventory/examples/localhost.ini --syntax-check ansible/playbooks/linux_technical_preflight_combined.yml
       - name: Run localhost-only fact collection
         env:
           ANSIBLE_CONFIG: ansible/ansible.cfg
