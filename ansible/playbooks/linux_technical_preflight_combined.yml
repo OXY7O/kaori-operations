@@ -1,0 +1,47 @@
+---
+- name: Collect same-attempt facts and bounded local technical observations
+  hosts: kaori_technical_pilot
+  gather_facts: false
+  become: false
+  strategy: linear
+  serial: 1
+  any_errors_fatal: true
+  tasks:
+    - name: Inspect selected Linux host facts without infrastructure mutation
+      ansible.builtin.setup:
+        gather_subset:
+          - "!all"
+          - "!min"
+          - distribution
+          - kernel
+          - hardware
+          - network
+          - date_time
+          - user
+          - pkg_mgr
+          - python
+        filter:
+          - ansible_distribution
+          - ansible_distribution_version
+          - ansible_distribution_major_version
+          - ansible_distribution_release
+          - ansible_os_family
+          - ansible_kernel
+          - ansible_architecture
+          - ansible_pkg_mgr
+          - ansible_processor_vcpus
+          - ansible_memtotal_mb
+          - ansible_mounts
+          - ansible_default_ipv4
+          - ansible_all_ipv4_addresses
+          - ansible_interfaces
+          - ansible_date_time
+          - ansible_effective_user_id
+          - ansible_python_version
+      timeout: 15
+    - name: Observe local IPv4 prefixes, routes, clock status and effective identity
+      kaori_technical_observations: {}
+      timeout: 15
+    - name: Observe local operating system and socket prerequisites
+      kaori_technical_prerequisites: {}
+      timeout: 15
