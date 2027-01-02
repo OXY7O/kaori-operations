@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "self_managed_kubernetes_provisioning_source_candidate",
+  "profile_key": "kubespray-self-managed-nonprod-provision-v1",
+  "compatibility_profile": "kubespray-self-managed-nonprod-pilot-v1",
+  "execution_enabled": false,
+  "mutation_authorized": false,
+  "upstream": {
+    "repository": "kubernetes-sigs/kubespray",
+    "release": "v2.32.0",
+    "commit": "9751ea6f63244e433a7a6263d9ecf381e57bb8e9",
+    "entrypoint": "cluster.yml",
+    "required_blobs": {
+      "cluster.yml": "7190af45fea2ff28720c729576a6efa46f8dfbb0",
+      "playbooks/cluster.yml": "1bdba4556ea6311a70ddb63e0d3cb60dd39d27f8",
+      "requirements.txt": "c0075ad1b48381f9326c49a0b6c57c3b635e7c0c",
+      "roles/kubespray_defaults/defaults/main/main.yml": "7217d96ab6d50b98028b3498414886de34d84c64",
+      "roles/kubespray_defaults/vars/main/checksums.yml": "210f4229bb9341e7915120c266b5da74918133d5",
+      "inventory/sample/group_vars/k8s_cluster/k8s-cluster.yml": "36b6338ae0a1eb9d567ac8f94bca50f0faceb7b4"
+    }
+  },
+  "pilot": {
+    "management": "self_managed",
+    "environment": "nonproduction",
+    "host_allocation": "existing_vm_or_bare_metal",
+    "control_plane_count": 1,
+    "worker_count": 2,
+    "etcd_member_count": 1,
+    "high_availability": false,
+    "supported_os": [
+      {
+        "distribution": "OracleLinux",
+        "release": "9"
+      },
+      {
+        "distribution": "Ubuntu",
+        "release": "24.04"
+      }
+    ],
+    "inventory": "runtime_governed_not_stored_in_public_git"
+  },
+  "proposed_fixed_variables": {
+    "kube_version": "1.36.4",
+    "container_manager": "containerd",
+    "kube_network_plugin": "calico",
+    "kube_network_plugin_multus": false,
+    "kube_proxy_mode": "ipvs",
+    "etcd_deployment_type": "host",
+    "kube_apiserver_port": 6443,
+    "kubeconfig_localhost": false
+  },
+  "toolchain": {
+    "ansible_distribution": "12.3.0",
+    "ansible_core": "2.19.15",
+    "ansible_runner": "2.4.3",
+    "execution_environment_admitted": false
+  },
+  "admission": {
+    "status": "pending_independent_admission",
+    "required": [
+      "independent_source_acceptance",
+      "measured_execution_environment",
+      "exact_host_and_credential_scope",
+      "full_read_only_preflight",
+      "immutable_plan_and_independent_approval",
+      "persistent_target_exclusion",
+      "independent_kubernetes_api_verification"
+    ],
+    "allow_arbitrary_extra_vars": false,
+    "allow_alternative_playbook": false
+  }
+}
